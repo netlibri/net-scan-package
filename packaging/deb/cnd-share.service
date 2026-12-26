@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Shared tests with the capacity that the user lends in Settings. It ends at once if nothing is lent. The program keeps to the cores and
+# memory in Settings, and it cannot read the traffic that was seen on this machine.
+[Unit]
+Description=NetLibri shared tests
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/cnd/config.json
+
+[Service]
+Type=oneshot
+User=cnd
+Group=cnd
+ExecStart=/usr/bin/cnd share
+TimeoutStartSec=2h
+UMask=0077
+Nice=19
+CPUWeight=1
+IOWeight=1
+IOSchedulingClass=idle
+OOMScoreAdjust=900
+InaccessiblePaths=-/var/lib/cnd/live.db -/var/lib/cnd/learned.db -/var/lib/cnd/state.db -/var/log/suricata -/var/lib/cnd-qwen/model.gguf
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes

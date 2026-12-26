@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "site": "example-lab",
+  "sensors": ["gw-1"],
+  "activities": {"inventory": {"signature_ids": [9900050]}}
+}

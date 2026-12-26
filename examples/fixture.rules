@@ -1,0 +1,1 @@
+alert tcp 192.0.2.50 any -> any 443 (msg:"LOCAL inventory scanner connection"; flags:S; sid:9900050; rev:1;)

@@ -1,0 +1,18 @@
+What the file in this folder is made of. It was made by experiments/make_test_data.py.
+
+traffic.json.xz
+  Recorded traffic, reduced to counts for each hour, pair of machines, port and protocol, and split by the labels of the authors into
+  normal traffic and attacks. Connections with an unknown label are left out, and so is the normal traffic of infected IoT-23 devices.
+  Made from parts of two datasets, both under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+    Štěpán Bendl, Veronica Valeros, Sebastian Garcia. CTU-SME-11: a labeled dataset with real benign and malicious network traffic
+    mimicking a small medium-size enterprise environment. 2023. https://doi.org/10.5281/zenodo.7958259
+    Sebastian Garcia, Agustin Parmisano, Maria Jose Erquiaga. IoT-23: A labeled dataset with malicious and benign IoT network
+    traffic. 2020. https://doi.org/10.5281/zenodo.4743746
+
+Not in this folder, nor anywhere in NetLibri
+  The detector's built-in limits (cnd/patterns.py) were chosen partly by trying them on these recordings:
+
+    Garcia, Sebastian. Malware Capture Facility Project. Retrieved from https://stratosphereips.org
+    Stratosphere. (2015). Stratosphere Laboratory Datasets. Retrieved from https://www.stratosphereips.org/datasets-overview
+    GeNIS, by GECAD (2025), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/

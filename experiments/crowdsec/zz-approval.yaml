@@ -1,0 +1,7 @@
+name: local/approval
+description: "historical inventory approval"
+filter: "evt.Meta.log_type == 'suricata_alert'"
+whitelist:
+  reason: "approved inventory scan"
+  expression:
+    - "evt.Meta.source_ip == '192.0.2.1' && evt.Parsed.dest_ip == '198.51.100.1' && evt.Parsed.dest_port == '443' && evt.Parsed.proto == 'TCP' && evt.Meta.suricata_alert_signature_id == '9900001' && evt.Time >= date('2026-12-08T09:00:00Z') && evt.Time < date('2026-12-08T09:05:00Z')"

@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Downloads the language model once. It can write to its own folder and nowhere else.
+[Unit]
+Description=NetLibri download of the AI model
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/cnd-qwen/model.gguf
+ConditionPathExists=!/var/lib/cnd-qwen/declined
+StartLimitIntervalSec=0
+
+[Service]
+User=cnd-qwen
+Group=cnd-qwen
+ExecStart=/usr/bin/cnd fetch-model
+ExecStopPost=+/bin/sh -c 'if [ "$SERVICE_RESULT" = success ] && [ -e /var/lib/cnd-qwen/model.gguf ]; then systemctl start --no-block cnd-qwen; fi'
+Restart=on-failure
+RestartSec=60
+RestartSteps=6
+RestartMaxDelaySec=1h
+UMask=0022
+Nice=15
+CPUWeight=10
+IOWeight=10
+IOSchedulingClass=idle
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/cnd-qwen
+InaccessiblePaths=-/etc/cnd -/var/lib/cnd
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

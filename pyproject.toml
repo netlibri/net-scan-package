@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "community-network-defence"
+version = "0.9.4"
+description = "Network monitoring with a shared threat database"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD-PARTY.md"]
+requires-python = ">=3.11"
+dependencies = ["cryptography>=40"]
+
+[project.scripts]
+cnd = "cnd.cli:main"
+
+[tool.setuptools]
+packages = ["cnd"]
+package-data = { cnd = ["builtin/*.json", "data/*", "style.css"] }

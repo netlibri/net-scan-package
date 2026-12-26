@@ -1,0 +1,115 @@
+{
+  "A": {
+    "found": [
+      "10.61.7.99"
+    ],
+    "files_leaving_site": [
+      "proposal.json"
+    ]
+  },
+  "B": {
+    "old_rules_find": [
+      "172.20.4.22"
+    ],
+    "update_adds": [
+      "172.20.4.31",
+      "172.20.4.77"
+    ],
+    "useful_additions": [
+      "172.20.4.77"
+    ],
+    "unnecessary_additions": [
+      "172.20.4.31"
+    ],
+    "notified_after_update": [
+      "172.20.4.31",
+      "172.20.4.77"
+    ],
+    "notified_on_rerun": [],
+    "control_local_scope_check_without_community": [
+      "172.20.4.22",
+      "172.20.4.31",
+      "172.20.4.77"
+    ],
+    "gain_over_control": []
+  },
+  "C": {
+    "statuses": [
+      "authorised"
+    ],
+    "notifications": 0
+  },
+  "D": {
+    "without_approval": [
+      "insufficient_evidence"
+    ],
+    "reasons": [
+      "approval_records_unavailable"
+    ],
+    "without_history": "insufficient_history",
+    "detail": "Records before 2026-12-23T00:00:00.000000+00:00 were removed by local retention."
+  },
+  "confirmations": {
+    "reports": 3,
+    "independent_sites": 1
+  },
+  "withdrawal": {
+    "findings_from_withdrawn_check": 0,
+    "old_check_still_finds": [
+      "172.20.4.22"
+    ],
+    "exceptions_closed": 3,
+    "notifications": 0,
+    "return_to_revision_1": "refused: inventory-scope revision 1 is older than 2",
+    "audit_trail_for_77": [
+      [
+        1,
+        1,
+        "review_required"
+      ],
+      [
+        1,
+        1,
+        "review_required"
+      ],
+      [
+        2,
+        2,
+        "check_withdrawn"
+      ],
+      [
+        2,
+        2,
+        "check_withdrawn"
+      ]
+    ],
+    "journal": [
+      "check_active",
+      "exception_opened",
+      "check_active",
+      "exception_opened",
+      "exception_opened",
+      "exception_opened",
+      "check_withdrawn",
+      "exception_closed",
+      "exception_closed",
+      "exception_closed"
+    ],
+    "after_revision_3": [
+      "172.20.4.31",
+      "172.20.4.77"
+    ],
+    "marked_reopened": [
+      true
+    ]
+  },
+  "required_results": {
+    "A: only the pattern and invented examples leave": true,
+    "B: update reveals the destination once": true,
+    "C: visible and quiet": true,
+    "D: uncertainty is explicit": true,
+    "Community matches are not fresh confirmations": true,
+    "Withdrawal closes findings and keeps the audit history": true,
+    "A withdrawn check cannot be rolled back": true
+  }
+}

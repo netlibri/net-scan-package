@@ -1,0 +1,7 @@
+type: trigger
+name: local/inventory-scope
+description: "inventory alert not covered by approval"
+filter: "evt.Meta.log_type == 'suricata_alert' && evt.Meta.suricata_alert_signature_id == '9900001'"
+groupby: "evt.Meta.source_ip + '|' + evt.Parsed.dest_ip"
+labels:
+  remediation: false

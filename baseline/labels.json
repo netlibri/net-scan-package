@@ -1,0 +1,17 @@
+{
+  "inventory-approved": [],
+  "inventory-expired": [1,2,3,4,5],
+  "inventory-missing": [1,2,3,4,5],
+  "inventory-boundary": [5],
+  "inventory-extra-target": [5],
+  "backup-approved": [],
+  "backup-expired": [1,2,3,4,5],
+  "backup-missing": [1,2,3,4,5],
+  "backup-boundary": [5],
+  "backup-extra-target": [5],
+  "monitor-approved": [],
+  "monitor-expired": [1,2,3,4,5],
+  "monitor-missing": [1,2,3,4,5],
+  "monitor-boundary": [5],
+  "monitor-extra-target": [5]
+}

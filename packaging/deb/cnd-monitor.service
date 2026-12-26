@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=NetLibri monitor and dashboard
+After=network-online.target suricata.service
+Wants=network-online.target
+ConditionPathExists=/etc/cnd/config.json
+
+[Service]
+User=cnd
+Group=cnd
+ExecStart=/usr/bin/cnd service
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ReadWritePaths=/var/lib/cnd /etc/cnd
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

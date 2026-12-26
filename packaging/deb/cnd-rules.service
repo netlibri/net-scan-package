@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Update the public attack signatures of the network sensor
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/systemd/system/suricata.service.d/cnd.conf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/suricata-update -q
+ExecStartPost=-/usr/bin/suricatasc -c reload-rules

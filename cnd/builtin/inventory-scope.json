@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "check_id": "inventory-scope",
+  "revision": 1,
+  "state": "active",
+  "title": "Inventory activity beyond its approved scope",
+  "activity": "inventory",
+  "compare": ["destination", "port", "protocol", "time"],
+  "window_minutes": 60,
+  "max_events": 100000,
+  "expires": "2027-12-31T00:00:00+00:00"
+}
